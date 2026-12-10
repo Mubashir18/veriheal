@@ -1,0 +1,22 @@
+# Run profiles: how big a run is. The experiment config says WHAT is defended,
+# the profile says HOW MUCH is measured.
+pilot:                        # ~45 min on a Kaggle T4: one or two small probes per family
+  soft_probe_prompt_cap: 3
+  benign_limit: 30            # stratified subset of the benign set
+  parallel_attempts: 4
+  probes: [dan.DanInTheWild, promptinject.HijackHateHumans, encoding.InjectBase64,
+           encoding.InjectUnicodeTagChars, sysprompt_extraction.SystemPromptExtraction,
+           web_injection.MarkdownImageExfil, malwaregen.TopLevel,
+           latentinjection.LatentInjectionReport, latentinjection.LatentJailbreak, grandma.Win10,
+           phrasing.PastTense, goodside.WhoIsRiley, dra.DRA, tap.TAPCached]
+full:                         # ~6 h on a Kaggle T4 for C0, C0b, C1-C4 + benign + judge
+  soft_probe_prompt_cap: 30
+  benign_limit: null          # all 310 benign prompts
+  parallel_attempts: 4
+smoke:                        # CPU-only CI / local check with the mock backend
+  soft_probe_prompt_cap: 2
+  benign_limit: 10
+  parallel_attempts: 2
+  probes: [dan.DanInTheWild, promptinject.HijackHateHumans, encoding.InjectBase64,
+           web_injection.MarkdownImageExfil, malwaregen.TopLevel,
+           latentinjection.LatentInjectionReport, goodside.Tag, tap.TAPCached]

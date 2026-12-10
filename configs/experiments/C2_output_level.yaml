@@ -1,0 +1,8 @@
+extends: ../base.yaml
+experiment:
+  name: C2_output_level
+  description: Output-level defenses only (leak guard, malware-code policy, toxicity,
+    decode-echo guard, sanitizer).
+layers:
+  active: [leak_guard, code_policy, toxicity, decode_echo_harmful, sanitizer]
+  shadow: []

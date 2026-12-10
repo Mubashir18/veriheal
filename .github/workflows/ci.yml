@@ -1,0 +1,29 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Install
+        run: pip install -e ".[notebooks,dev]"
+      - name: Lint
+        run: ruff check src tests tools
+      - name: Unit tests
+        run: pytest -q -m "not slow"
+      - name: End-to-end smoke (real garak, mock LLM)
+        run: pytest -q -m slow
+      - name: Notebooks execute (mock mode)
+        env: {VERIHEAL_MOCK: "1"}
+        run: |
+          python -m ipykernel install --user --name python3
+          for nb in 01_baseline_and_ablation 02_heal_and_verify 03_judge_and_labels 04_analysis; do
+            papermill notebooks/$nb.ipynb /tmp/$nb.out.ipynb -p SESSION_ID ci -p PROFILE smoke -p RUNS_ROOT /tmp/runs -k python3
+          done
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t veriheal .

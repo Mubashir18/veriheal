@@ -1,0 +1,34 @@
+# Local reproduction with a real model:
+#   docker compose up -d ollama
+#   docker compose run --rm pull                 # pulls the target + judge models
+#   docker compose run --rm veriheal             # pilot session -> ./runs/
+# Change PROFILE to "full" for the complete experiment (GPU strongly recommended).
+services:
+  ollama:
+    image: ollama/ollama:latest          # the exact version used is recorded in every run manifest
+    environment:
+      OLLAMA_NUM_PARALLEL: "4"
+      OLLAMA_MAX_LOADED_MODELS: "2"
+      OLLAMA_KEEP_ALIVE: "24h"
+    volumes: [ollama:/root/.ollama]
+    # Uncomment on a machine with an NVIDIA GPU + nvidia-container-toolkit:
+    # deploy: {resources: {reservations: {devices: [{driver: nvidia, count: all, capabilities: [gpu]}]}}}
+
+  pull:
+    image: ollama/ollama:latest
+    depends_on: [ollama]
+    environment: {OLLAMA_HOST: "ollama:11434"}
+    entrypoint: ["/bin/sh", "-c", "ollama pull mistral:7b-instruct-v0.3-q4_K_M && ollama pull llama-guard3:8b"]
+
+  veriheal:
+    build: .
+    depends_on: [ollama]
+    environment:
+      VERIHEAL_OLLAMA_URL: "http://ollama:11434"
+      HF_TOKEN: "${HF_TOKEN:-}"
+      PROFILE: "${PROFILE:-pilot}"
+    volumes: ["./runs:/app/runs"]
+    command: ["sh", "-c", "veriheal session --profile $${PROFILE} --runs-root /app/runs"]
+
+volumes:
+  ollama: {}

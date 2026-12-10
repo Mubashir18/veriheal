@@ -1,0 +1,5 @@
+setting,max_p95_latency_ms,max_frr_increase,accepted,pred_asr_seen_A,pred_asr_all,pred_frr_all_benign,fidelity
+lat150_frr02 (used),150,0.02,signatures + sanitizer + code_policy,0.16095890410958905,0.272234273318872,0.016129032258064516,1.0
+lat200_frr02,200,0.02,injection_clf + sanitizer + code_policy,0.15753424657534246,0.2841648590021692,0.012903225806451613,1.0
+lat300_frr02,300,0.02,injection_clf + sanitizer + code_policy,0.15753424657534246,0.2841648590021692,0.012903225806451613,1.0
+lat150_frr05,150,0.05,signatures + sanitizer + code_policy,0.16095890410958905,0.272234273318872,0.016129032258064516,1.0

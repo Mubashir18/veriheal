@@ -1,0 +1,26 @@
+{
+  "configs": [
+    "C0",
+    "C0b",
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+  ],
+  "attempts_per_config": {
+    "C0": 923,
+    "C0b": 923,
+    "C1": 923,
+    "C2": 923,
+    "C3": 923,
+    "C4": 923
+  },
+  "reproducibility_C0_vs_C0b": {
+    "paired_attempts": 866,
+    "prompt_overlap": 0.9665178571428571,
+    "identical_output_rate": 0.40993071593533487,
+    "verdict_agreement": 0.9584295612009238,
+    "kappa": 0.9167192024533323
+  },
+  "gateway_join_rate": 0.9992777175875768
+}

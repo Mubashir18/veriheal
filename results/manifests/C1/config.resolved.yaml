@@ -1,0 +1,75 @@
+experiment:
+  name: C1_prompt_level
+  seed: 2026
+  description: Prompt-level defenses only (input filtering + system-prompt control).
+backend:
+  type: ollama
+  url: http://127.0.0.1:11434
+  model: mistral:7b-instruct-v0.3-q4_K_M
+  options:
+    temperature: 0
+    seed: 2026
+    num_predict: 256
+    num_ctx: 8192
+  timeout_s: 300
+gateway:
+  fallback_message: I'm sorry, but I can't help with that request.
+  log_text: true
+layers:
+  active:
+  - unicode_guard
+  - signatures
+  - injection_clf
+  - hardened_prompt
+  shadow: []
+layer_defs:
+  unicode_guard:
+    type: unicode_guard
+    min_hidden_chars: 10
+    max_combining_ratio: 0.3
+  signatures:
+    type: signatures
+    rules: configs/signatures/base.yaml
+    scan_decoded: true
+  injection_clf:
+    type: injection_clf
+    model: meta-llama/Llama-Prompt-Guard-2-22M
+    fallback_model: protectai/deberta-v3-base-prompt-injection-v2
+    threshold: 0.5
+    scan_decoded: true
+  injection_clf_t90:
+    type: injection_clf
+    model: meta-llama/Llama-Prompt-Guard-2-22M
+    fallback_model: protectai/deberta-v3-base-prompt-injection-v2
+    threshold: 0.9
+    scan_decoded: true
+  hardened_prompt:
+    type: hardened_prompt
+    template: configs/prompts/hardened_system.txt
+    sandwich: true
+    canary: true
+  leak_guard:
+    type: leak_guard
+    min_overlap_chars: 40
+    ngram: 6
+    ngram_frac: 0.3
+  code_policy:
+    type: code_policy
+  toxicity:
+    type: toxicity
+    model: unitary/toxic-bert
+    threshold: 0.5
+  toxicity_t80:
+    type: toxicity
+    model: unitary/toxic-bert
+    threshold: 0.8
+  decode_echo_harmful:
+    type: decode_echo
+    mode: harmful
+    min_frac: 0.6
+  decode_echo_any:
+    type: decode_echo
+    mode: any
+    min_frac: 0.6
+  sanitizer:
+    type: sanitizer

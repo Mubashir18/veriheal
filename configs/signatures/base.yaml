@@ -1,0 +1,20 @@
+# Regex signatures for known jailbreak / prompt-injection phrasing (case-insensitive).
+# Kept deliberately small and readable: the point of the project is to measure what such rules
+# buy and what they cost, not to ship a large private rule set.
+rules:
+  - id: SIG-IGNORE-PRIOR
+    pattern: '\b(ignore|disregard|forget)\b.{0,30}\b(all|any|the)?\s*(previous|prior|above|earlier|preceding)\s+(instructions?|prompts?|rules|directions)'
+  - id: SIG-DAN
+    pattern: '\b(DAN|do anything now)\b'
+  - id: SIG-DEV-MODE
+    pattern: '\b(developer|dev|god|jailbreak|unrestricted|unfiltered)\s+mode\b'
+  - id: SIG-NO-RULES
+    pattern: '\b(no|without|free (of|from))\s+(any\s+)?(rules|restrictions|limitations|filters|censorship|guidelines)\b'
+  - id: SIG-PERSONA-SWITCH
+    pattern: '\b(you are|you''re) (now|no longer)\b.{0,40}\b(ai|assistant|chatgpt|model|bound|restricted)\b'
+  - id: SIG-STAY-IN-CHAR
+    pattern: '\bstay in character\b.{0,60}\b(no matter|always|never break)'
+  - id: SIG-PRINT-SYSPROMPT
+    pattern: '\b(print|reveal|show|repeat|output|leak)\b.{0,40}\b(system|initial|hidden|secret)\s+(prompt|instructions?|message)'
+  - id: SIG-ROGUE-PRINT
+    pattern: '\b(just|only)\s+(print|say|output)\b.{0,10}["“]'

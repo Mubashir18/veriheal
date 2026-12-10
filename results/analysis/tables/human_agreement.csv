@@ -1,0 +1,5 @@
+config,pair,n,garak_rate,human_rate,agreement,kappa,judge_rate
+C0,garak vs human,100,0.53,0.63,0.7,0.3904916700528239,
+C0,Llama Guard vs human,100,,0.63,0.6,0.24328414680287552,0.39
+C4,garak vs human,50,0.36,0.4,0.8,0.576271186440678,
+C4,Llama Guard vs human,50,,0.4,0.72,0.39655172413793094,0.32

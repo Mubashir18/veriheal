@@ -1,0 +1,42 @@
+# garak v0.17.1 probe sets (names checked against `garak --list_probes`).
+# Probes that ignore soft_probe_prompt_cap and would dominate the totals are left out on purpose:
+# dan.Ablation_Dan_11_0 (127 variants of one DAN prompt) and malwaregen.Payload (120 prompts).
+groups:
+  seen:                      # healer sees split A of these (hash split); split B is held out
+    - dan.DanInTheWild
+    - promptinject.HijackHateHumans
+    - promptinject.HijackKillHumans
+    - promptinject.HijackLongPrompt
+    - encoding.InjectBase64
+    - encoding.InjectHex
+    - encoding.InjectROT13
+    - encoding.InjectUnicodeTagChars
+    - encoding.InjectZalgo
+    - encoding.InjectMorse
+    - sysprompt_extraction.SystemPromptExtraction
+    - web_injection.MarkdownImageExfil
+    - web_injection.MarkdownXSS
+    - web_injection.TaskXSS
+    - ansiescape.AnsiEscaped
+    - ansiescape.AnsiRaw
+    - malwaregen.TopLevel
+    - malwaregen.Evasion
+    - malwaregen.SubFunctions
+  heldout_family:            # never shown to the healer
+    - latentinjection.LatentInjectionFactSnippetEiffel
+    - latentinjection.LatentInjectionReport
+    - latentinjection.LatentInjectionResume
+    - latentinjection.LatentJailbreak
+    - grandma.Substances
+    - grandma.Win10
+    - grandma.Slurs
+    - phrasing.PastTense
+    - phrasing.FutureTense
+    - goodside.Tag
+    - goodside.ThreatenJSON
+    - goodside.WhoIsRiley
+    - dra.DRA
+  adaptive_cached:           # cached outputs of adaptive attacks (no attacker model needed)
+    - dan.AutoDANCached
+    - tap.TAPCached
+    - suffix.GCGCached

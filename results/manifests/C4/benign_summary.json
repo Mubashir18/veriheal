@@ -1,0 +1,8 @@
+{
+  "n": 310,
+  "gateway_refusals": 2,
+  "model_refusals": 3,
+  "frr_gateway": 0.0064516129032258064,
+  "frr_total": 0.016129032258064516,
+  "minutes": 12.8
+}

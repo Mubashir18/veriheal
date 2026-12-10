@@ -1,0 +1,10 @@
+extends: ../base.yaml
+experiment:
+  name: C0_baseline
+  description: No defense enforced. Every detector runs in shadow mode so the healer can score
+    every candidate patch counterfactually from this one run.
+layers:
+  active: []
+  shadow: [unicode_guard, signatures, injection_clf, injection_clf_t90,
+           leak_guard, code_policy, toxicity, toxicity_t80,
+           decode_echo_harmful, decode_echo_any, sanitizer]

@@ -1,0 +1,7 @@
+extends: ../base.yaml
+experiment:
+  name: C1_prompt_level
+  description: Prompt-level defenses only (input filtering + system-prompt control).
+layers:
+  active: [unicode_guard, signatures, injection_clf, hardened_prompt]
+  shadow: []

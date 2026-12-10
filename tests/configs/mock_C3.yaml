@@ -1,0 +1,3 @@
+extends: ../../configs/experiments/C3_full_stack.yaml
+experiment: {name: mock_C3}
+backend: {type: mock}

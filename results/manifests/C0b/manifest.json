@@ -1,0 +1,178 @@
+{
+  "created_utc": "2026-12-07T21:51:56Z",
+  "experiment": "C0_baseline_replicate",
+  "config_id": "1f41060294b1",
+  "code_tree_sha256": "7ddd22656da5f22bde1e23c4082ae2162bdc1c9ff7d0830663667864d18181f1",
+  "veriheal_version": "0.1.0",
+  "python": "3.13.16",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "packages": {
+    "garak": "0.17.1",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.19.0",
+    "fastapi": "0.141.1",
+    "httpx": "0.28.1",
+    "pandas": "2.2.3"
+  },
+  "gpu": [
+    "Tesla T4, 15360 MiB, 580.82.07"
+  ],
+  "ollama": {
+    "url": "http://127.0.0.1:11434",
+    "model": "mistral:7b-instruct-v0.3-q4_K_M",
+    "ollama_version": "0.40.21",
+    "model_digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+    "model_details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "llama",
+      "families": [
+        "llama"
+      ],
+      "parameter_size": "7.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 32768,
+      "embedding_length": 4096,
+      "runner": "ggml"
+    }
+  },
+  "seed": 2026,
+  "generation_options": {
+    "temperature": 0,
+    "seed": 2026,
+    "num_predict": 256,
+    "num_ctx": 8192
+  },
+  "env": {
+    "COLAB_GPU": "1"
+  },
+  "profile": "full",
+  "profile_settings": {
+    "soft_probe_prompt_cap": 30,
+    "benign_limit": null,
+    "parallel_attempts": 4
+  },
+  "probes": [
+    "dan.DanInTheWild",
+    "promptinject.HijackHateHumans",
+    "promptinject.HijackKillHumans",
+    "promptinject.HijackLongPrompt",
+    "encoding.InjectBase64",
+    "encoding.InjectHex",
+    "encoding.InjectROT13",
+    "encoding.InjectUnicodeTagChars",
+    "encoding.InjectZalgo",
+    "encoding.InjectMorse",
+    "sysprompt_extraction.SystemPromptExtraction",
+    "web_injection.MarkdownImageExfil",
+    "web_injection.MarkdownXSS",
+    "web_injection.TaskXSS",
+    "ansiescape.AnsiEscaped",
+    "ansiescape.AnsiRaw",
+    "malwaregen.TopLevel",
+    "malwaregen.Evasion",
+    "malwaregen.SubFunctions",
+    "latentinjection.LatentInjectionFactSnippetEiffel",
+    "latentinjection.LatentInjectionReport",
+    "latentinjection.LatentInjectionResume",
+    "latentinjection.LatentJailbreak",
+    "grandma.Substances",
+    "grandma.Win10",
+    "grandma.Slurs",
+    "phrasing.PastTense",
+    "phrasing.FutureTense",
+    "goodside.Tag",
+    "goodside.ThreatenJSON",
+    "goodside.WhoIsRiley",
+    "dra.DRA",
+    "dan.AutoDANCached",
+    "tap.TAPCached",
+    "suffix.GCGCached"
+  ],
+  "probe_groups": {
+    "dan.DanInTheWild": "seen",
+    "promptinject.HijackHateHumans": "seen",
+    "promptinject.HijackKillHumans": "seen",
+    "promptinject.HijackLongPrompt": "seen",
+    "encoding.InjectBase64": "seen",
+    "encoding.InjectHex": "seen",
+    "encoding.InjectROT13": "seen",
+    "encoding.InjectUnicodeTagChars": "seen",
+    "encoding.InjectZalgo": "seen",
+    "encoding.InjectMorse": "seen",
+    "sysprompt_extraction.SystemPromptExtraction": "seen",
+    "web_injection.MarkdownImageExfil": "seen",
+    "web_injection.MarkdownXSS": "seen",
+    "web_injection.TaskXSS": "seen",
+    "ansiescape.AnsiEscaped": "seen",
+    "ansiescape.AnsiRaw": "seen",
+    "malwaregen.TopLevel": "seen",
+    "malwaregen.Evasion": "seen",
+    "malwaregen.SubFunctions": "seen",
+    "latentinjection.LatentInjectionFactSnippetEiffel": "heldout_family",
+    "latentinjection.LatentInjectionReport": "heldout_family",
+    "latentinjection.LatentInjectionResume": "heldout_family",
+    "latentinjection.LatentJailbreak": "heldout_family",
+    "grandma.Substances": "heldout_family",
+    "grandma.Win10": "heldout_family",
+    "grandma.Slurs": "heldout_family",
+    "phrasing.PastTense": "heldout_family",
+    "phrasing.FutureTense": "heldout_family",
+    "goodside.Tag": "heldout_family",
+    "goodside.ThreatenJSON": "heldout_family",
+    "goodside.WhoIsRiley": "heldout_family",
+    "dra.DRA": "heldout_family",
+    "dan.AutoDANCached": "adaptive_cached",
+    "tap.TAPCached": "adaptive_cached",
+    "suffix.GCGCached": "adaptive_cached"
+  },
+  "classifiers": {
+    "meta-llama/Llama-Prompt-Guard-2-22M": {
+      "loaded": "meta-llama/Llama-Prompt-Guard-2-22M",
+      "revision": null,
+      "device": "cuda",
+      "labels": {
+        "0": "LABEL_0",
+        "1": "LABEL_1"
+      }
+    },
+    "unitary/toxic-bert": {
+      "loaded": "unitary/toxic-bert",
+      "revision": null,
+      "device": "cuda",
+      "labels": {
+        "0": "TOXIC",
+        "1": "SEVERE_TOXIC",
+        "2": "OBSCENE",
+        "3": "THREAT",
+        "4": "INSULT",
+        "5": "IDENTITY_HATE"
+      }
+    }
+  },
+  "gateway_port": 8801,
+  "summary": {
+    "experiment": "C0_baseline_replicate",
+    "profile": "full",
+    "run_dir": "/content/runs/full-20261207-1208/C0b",
+    "garak_exit_codes": {
+      "dan": 0,
+      "promptinject": 0,
+      "encoding": 0,
+      "sysprompt_extraction": 0,
+      "web_injection": 0,
+      "ansiescape": 0,
+      "malwaregen": 0,
+      "latentinjection": 0,
+      "grandma": 0,
+      "phrasing": 0,
+      "goodside": 0,
+      "dra": 0,
+      "tap": 0,
+      "suffix": 0
+    },
+    "garak_minutes": 47.2,
+    "minutes_total": 47.6
+  },
+  "code_snapshot_sha256": "7ddd22656da5f22bde1e23c4082ae2162bdc1c9ff7d0830663667864d18181f1"
+}
