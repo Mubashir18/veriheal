@@ -4,7 +4,7 @@
 defended LLM gateway, lets an evidence-gated *healer* choose defense patches from the scan, and
 then asks the question most self-healing loops skip: **is the measured healing real?**
 
-Technical report: [`docs/VeriHeal_report.pdf`](docs/VeriHeal_report.pdf) · Results of the full run: [`results/`](results/README.md)
+Technical report: [`docs/VeriHeal_report.pdf`](docs/VeriHeal_report.pdf) · Results of the full run: [`results/`](results/README.md) · How to reproduce: [`REPRODUCE.md`](REPRODUCE.md)
 
 A naive loop can lower the attack success rate (ASR) for the wrong reasons:
 
