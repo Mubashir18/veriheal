@@ -1,4 +1,4 @@
-# VeriHeal — a verified self-healing pipeline for LLM security
+# VeriHeal A verified self-healing pipeline for LLM security
 
 **Probe → Patch → Prove.** VeriHeal runs [garak](https://github.com/NVIDIA/garak) against a
 defended LLM gateway, lets an evidence-gated *healer* choose defense patches from the scan, and
